@@ -40,6 +40,123 @@
     box-shadow: 2px 2px var(--on-sunlight);
   }
 
+  .eats-place-card {
+    display: block;
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 3px solid var(--pixel);
+    background: var(--card);
+    box-shadow: 4px 4px var(--shadow);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition:
+      translate 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .eats-place-card:hover {
+    translate: 0 -2px;
+    box-shadow: 5px 6px var(--pixel);
+  }
+
+  .eats-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid currentColor;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .eats-status.is-open {
+    color: var(--open-green);
+  }
+
+  .eats-status.is-closed {
+    color: var(--closed-red);
+  }
+
+  .eats-status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .eats-sheet-backdrop {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    background: rgb(10 13 27 / 62%);
+    animation: eats-backdrop-in 160ms ease-out both;
+  }
+
+  .eats-detail-sheet {
+    width: min(100%, 38rem);
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 3px solid var(--pixel);
+    background: var(--card);
+    box-shadow: -8px 0 0 rgb(10 13 27 / 18%);
+    animation: eats-sheet-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .eats-close-button {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 2px solid var(--pixel);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .eats-close-button:hover {
+    background: var(--sunlight);
+  }
+
+  .eats-detail-heading {
+    font: 400 0.7rem/1.6 var(--font-pixel);
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes eats-backdrop-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes eats-sheet-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eats-place-card,
+    .eats-sheet-backdrop,
+    .eats-detail-sheet {
+      animation: none;
+      transition: none;
+    }
+  }
+
   .role-switch {
     display: flex;
     border: 2px solid var(--pixel);

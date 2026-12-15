@@ -1,30 +1,42 @@
-import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
 import maggi from '../../../../../assets/sprites/maggi-bowl.png';
-import canteen from '../../../../../assets/sprites/night-canteen.png';
+import { useState } from 'react';
 import CampusBanner from '../../components/CampusBanner';
-import RetroCard from '../../components/RetroCard';
+import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import PlaceCard from './PlaceCard';
+import PlaceDetailSheet from './PlaceDetailSheet';
 
 export default function EatsPage() {
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+
   return (
     <section>
       <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
         Grab a quick samosa between lectures or meet friends for chai after class.
       </CampusBanner>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <RetroCard as="article">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <img className="sprite w-14" src={canteen} alt="" />
-            <span className="badge text-open-green">Open late</span>
-          </div>
-          <h3>Night Canteen</h3>
-          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
-        </RetroCard>
-        <RetroCard as="article">
-          <img className="sprite mb-4 w-14" src={samosa} alt="" />
-          <h3>Jhalwa Food Lane</h3>
-          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
-        </RetroCard>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold tracking-[0.16em] text-muted uppercase">
+            Local directory
+          </p>
+          <h2 className="mt-2 text-base sm:text-lg">Around campus, around the corner</h2>
+        </div>
+        <p className="text-sm text-muted">{mockPlaces.length} places to explore</p>
       </div>
+
+      <ul
+        className="m-0 grid min-w-0 list-none gap-4 p-0 sm:grid-cols-2 sm:gap-5"
+        aria-label="Nearby places"
+      >
+        {mockPlaces.map((place) => (
+          <li key={place.id} className="min-w-0">
+            <PlaceCard place={place} onSelect={setSelectedPlace} />
+          </li>
+        ))}
+      </ul>
+
+      {selectedPlace && (
+        <PlaceDetailSheet place={selectedPlace} onClose={() => setSelectedPlace(null)} />
+      )}
     </section>
   );
 }
